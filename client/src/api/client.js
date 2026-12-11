@@ -5,7 +5,7 @@ export const TOKEN_KEY = 'hiretrack-token';
 // One configured axios instance used by every API call in the app.
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || '/api',
-  timeout: 15000,
+  timeout: 60000,
 });
 
 // Attach the JWT to every request automatically.
