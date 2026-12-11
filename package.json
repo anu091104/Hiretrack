@@ -1,0 +1,16 @@
+{
+  "name": "hiretrack",
+  "private": true,
+  "description": "HireTrack — MERN app to track internship and job applications",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "seed": "npm run seed --prefix server",
+    "test": "npm test --prefix server && npm test --prefix client",
+    "format": "prettier --write \"server/**/*.js\" \"client/src/**/*.{js,jsx,css}\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "prettier": "^3.10.2"
+  }
+}

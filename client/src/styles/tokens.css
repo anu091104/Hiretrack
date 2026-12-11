@@ -1,0 +1,123 @@
+/*
+ * Design tokens. Every colour, radius and font in the app comes from these variables.
+ * Switching theme only changes <html data-theme="dark|light">; components never hard-code colours.
+ */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces: a deep blue-black, not neutral grey */
+  --bg: #03050c;
+  --bg-raised: #060a16;
+  --surface: #0a0f1f;
+  --surface-2: #0e1528;
+  --surface-hover: #131b33;
+  --border: rgba(128, 158, 255, 0.1);
+  --border-strong: rgba(128, 158, 255, 0.2);
+  --hairline: rgba(255, 255, 255, 0.06);
+
+  --text: #eef1f8;
+  --text-muted: #8a91a8;
+  --text-faint: #5a6178;
+
+  --primary: #1f6bff;
+  --primary-hover: #3a7dff;
+  --primary-soft: rgba(31, 107, 255, 0.14);
+  --primary-ring: rgba(31, 107, 255, 0.45);
+  --on-primary: #ffffff;
+  --danger: #f2557a;
+  --danger-soft: rgba(242, 85, 122, 0.12);
+  --success: #3ccf8e;
+  --warning: #f2b443;
+
+  /* Hero light: blue from the top-left, violet from the top-right, sinking into the page */
+  --hero-bg:
+    radial-gradient(70% 60% at 12% -5%, #2f6bff 0%, rgba(47, 107, 255, 0) 70%),
+    radial-gradient(60% 55% at 92% -8%, #a54bd6 0%, rgba(165, 75, 214, 0) 70%),
+    linear-gradient(180deg, #3343d9 0%, #2a2a9e 26%, #12164a 52%, #050816 74%, var(--bg) 100%);
+  --hero-text: #f4f6fc;
+  --hero-muted: rgba(226, 231, 250, 0.72);
+  --hero-grid: rgba(255, 255, 255, 0.07);
+  --announce-bg: linear-gradient(90deg, #b42fc8 0%, #7b3fe0 40%, #3f63f2 75%, #2b74f5 100%);
+
+  /* Card glow: blue light leaking in from the bottom edge, as in the reference cards */
+  --card-bg: linear-gradient(180deg, #070c1a 0%, #070c1a 55%, #0a1a3d 100%);
+  --card-glow: radial-gradient(80% 60% at 50% 115%, rgba(31, 107, 255, 0.38), transparent 70%);
+  --card-border: rgba(91, 132, 255, 0.16);
+
+  --panel: #000000;
+  --panel-inner: #0b0d14;
+  --panel-border: rgba(255, 255, 255, 0.1);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  --focus-glow: 0 0 0 1px rgba(58, 125, 255, 0.5), 0 0 24px rgba(31, 107, 255, 0.35);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f6f7fb;
+  --bg-raised: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f2f4f9;
+  --surface-hover: #eaedf5;
+  --border: rgba(20, 32, 80, 0.09);
+  --border-strong: rgba(20, 32, 80, 0.17);
+  --hairline: rgba(20, 32, 80, 0.06);
+
+  --text: #0a0e1c;
+  --text-muted: #596079;
+  --text-faint: #8d93a8;
+
+  --primary: #1a5ff5;
+  --primary-hover: #0f4fdb;
+  --primary-soft: rgba(26, 95, 245, 0.09);
+  --primary-ring: rgba(26, 95, 245, 0.35);
+  --on-primary: #ffffff;
+  --danger: #d6345c;
+  --danger-soft: rgba(214, 52, 92, 0.08);
+  --success: #12985c;
+  --warning: #b97a06;
+
+  --hero-bg:
+    radial-gradient(70% 60% at 12% -5%, #9fb8ff 0%, rgba(159, 184, 255, 0) 70%),
+    radial-gradient(60% 55% at 92% -8%, #dbb3f2 0%, rgba(219, 179, 242, 0) 70%),
+    linear-gradient(180deg, #c9d3ff 0%, #dcd9fb 30%, #eceaf9 56%, #f4f5fb 78%, var(--bg) 100%);
+  --hero-text: #0a0e1c;
+  --hero-muted: #4f5672;
+  --hero-grid: rgba(20, 32, 80, 0.07);
+  --announce-bg: linear-gradient(90deg, #b42fc8 0%, #7b3fe0 40%, #3f63f2 75%, #2b74f5 100%);
+
+  --card-bg: linear-gradient(180deg, #ffffff 0%, #ffffff 55%, #eef3ff 100%);
+  --card-glow: radial-gradient(80% 60% at 50% 115%, rgba(26, 95, 245, 0.16), transparent 70%);
+  --card-border: rgba(26, 60, 160, 0.12);
+
+  --panel: #ffffff;
+  --panel-inner: #f5f6fa;
+  --panel-border: rgba(20, 32, 80, 0.12);
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 56, 0.06);
+  --shadow: 0 24px 60px -24px rgba(30, 44, 110, 0.25);
+  --focus-glow: 0 0 0 1px rgba(26, 95, 245, 0.35), 0 0 24px rgba(26, 95, 245, 0.18);
+}
+
+/* Shared, theme-independent tokens */
+:root {
+  --s-wishlist: #8f98b3;
+  --s-applied: #3b82f6;
+  --s-oa: #22b8cf;
+  --s-interview: #9d6bf2;
+  --s-offer: #34c785;
+  --s-rejected: #ef5b7d;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  --font: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
