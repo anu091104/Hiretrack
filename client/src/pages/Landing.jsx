@@ -29,6 +29,8 @@ import { Logo, LogoMark, ThemeToggle } from '../components/ui';
 import { STATUSES } from '../utils/constants';
 import { parseQuickAdd } from '../utils/format';
 
+const API_URL = import.meta.env.VITE_API_URL || '/api';
+
 // Shown in the strip under the hero, styled like a row of logos.
 const STAGE_MARKS = [
   { icon: Bookmark, label: 'Wishlist' },
@@ -591,7 +593,7 @@ export default function Landing() {
               <a href="https://github.com/anu091104/hiretrack" target="_blank" rel="noreferrer">
                 Source code
               </a>
-              <a href="/api/health" target="_blank" rel="noreferrer">
+                <a href={`${API_URL}/health`} target="_blank" rel="noreferrer">
                 API health
               </a>
               <a href="https://github.com/anu091104/hiretrack#readme" target="_blank" rel="noreferrer">

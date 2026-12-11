@@ -12,6 +12,9 @@ const { notFound, errorHandler } = require('./middleware/errorHandler');
 // so tests can import it and send requests with Supertest.
 const app = express();
 
+// Hosts like Render put a proxy in front of the app. Trusting one hop lets the rate limiter
+// see each visitor's real IP instead of the proxy's.
+app.set('trust proxy', 1);
 app.use(helmet()); // sensible security headers
 app.use(cors({ origin: env.clientUrl.split(',') })); // only our React app may call the API from a browser
 app.use(express.json({ limit: '100kb' })); // parse JSON bodies, reject huge payloads
