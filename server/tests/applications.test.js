@@ -169,6 +169,32 @@ describe('GET /api/applications/stats', () => {
     expect(data.upcomingDeadlines.map((a) => a.company)).toEqual(['A']); // rejected ones are excluded
   });
 
+  it('counts every deadline due this week, even though the list stops at 5', async () => {
+    const soon = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString();
+    for (let i = 1; i <= 7; i += 1) {
+      await create({ company: `Open ${i}`, role: 'R', deadline: soon });
+    }
+    await create({ company: 'Closed', role: 'R', status: 'rejected', deadline: soon });
+
+    const res = await request(app).get('/api/applications/stats').set(auth());
+
+    expect(res.body.data.dueThisWeek).toBe(7); // the rejected one is excluded
+    expect(res.body.data.upcomingDeadlines).toHaveLength(5);
+  });
+
+  it('includes deadlines due today but not yesterday', async () => {
+    // Same "YYYY-MM-DD" format the form sends, which is stored as midnight UTC.
+    const utcDate = (time) => new Date(time).toISOString().slice(0, 10);
+    const now = Date.now();
+    await create({ company: 'Today', role: 'R', deadline: utcDate(now) });
+    await create({ company: 'Yesterday', role: 'R', deadline: utcDate(now - 24 * 60 * 60 * 1000) });
+
+    const res = await request(app).get('/api/applications/stats').set(auth());
+
+    expect(res.body.data.upcomingDeadlines.map((a) => a.company)).toEqual(['Today']);
+    expect(res.body.data.dueThisWeek).toBe(1);
+  });
+
   it('returns zeros for a new user', async () => {
     const res = await request(app).get('/api/applications/stats').set(auth());
     expect(res.body.data).toMatchObject({ total: 0, responseRate: 0, active: 0 });
